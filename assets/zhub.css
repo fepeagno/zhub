@@ -367,9 +367,3 @@ details.module-card .module-lessons{padding:0 24px 24px;}
   [data-theme="dark"] .course-hero.fam-teal{background:#020610;}
   .course-hero.fam-teal .hero-bg{top:100px;height:calc(100% - 100px);object-position:right top;}
 }
-
-/* ENTREGÁVEL DO MÓDULO (Explore Joule) */
-.module-static{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;}
-.module-static .mnum{flex-shrink:0;width:34px;height:34px;border-radius:var(--r-sm);background:linear-gradient(120deg,#0F766E,#14B8A6);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;}
-.module-out{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:var(--r-sm);background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.28);color:#0F766E;font-size:12.5px;font-weight:500;line-height:1.5;}
-[data-theme="dark"] .module-out{color:#5EEAD4;}
