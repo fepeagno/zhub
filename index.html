@@ -467,10 +467,39 @@
     }
 
     /* NOVIDADE NO HERO + POP-UP EXPLORE JOULE */
-    .hero-new{font-size:14px;color:var(--t2);margin:0 auto 18px;line-height:1.6;}
-    .hero-new a{color:#0F766E;font-weight:600;text-decoration:none;white-space:nowrap;}
-    .hero-new a:hover{text-decoration:underline;}
-    [data-theme="dark"] .hero-new a{color:#2DE6C8;}
+    .hero-new{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;padding:6px 18px 6px 6px;border-radius:var(--r-pill);border:1px solid rgba(15,118,110,.32);background:rgba(20,184,166,.10);color:var(--t1);font-size:14px;line-height:1.5;text-decoration:none;transition:border-color .2s,background-color .2s;}
+    .hero-new:hover{border-color:#0F766E;background:rgba(20,184,166,.17);}
+    .hero-new:focus-visible{outline:2px solid #0F766E;outline-offset:3px;}
+    .hero-new-tag{display:inline-flex;align-items:center;gap:5px;background:#0F766E;color:#fff;font-size:12px;font-weight:600;padding:5px 13px 5px 10px;border-radius:var(--r-pill);white-space:nowrap;}
+    .hero-new-tag .material-symbols-rounded{font-size:15px;}
+    .hero-new-go{color:#0F766E;font-weight:600;white-space:nowrap;}
+    .hero-new-go span{display:inline-block;transition:transform .15s ease-out;}
+    .hero-new:hover .hero-new-go span{transform:translateX(3px);}
+    [data-theme="dark"] .hero-new{border-color:rgba(45,230,200,.35);background:rgba(45,230,200,.09);}
+    [data-theme="dark"] .hero-new-go{color:#2DE6C8;}
+    @media(max-width:640px){.hero-new{border-radius:var(--r-lg);padding:12px 16px;flex-direction:column;}}
+
+    /* BANNER EXPLORE JOULE (meio da página) */
+    .joule-banner{position:relative;overflow:hidden;border-radius:var(--r-xl);background:#020610;min-height:380px;display:flex;align-items:center;}
+    .joule-banner picture{position:absolute;inset:0;}
+    .joule-banner img{width:100%;height:100%;object-fit:cover;object-position:right top;display:block;}
+    .jb-txt{position:relative;z-index:1;padding:44px 48px;max-width:540px;display:flex;flex-direction:column;align-items:flex-start;}
+    .jb-tag{font-size:12px;font-weight:500;color:#2DE6C8;border:1px solid rgba(45,230,200,.55);background:rgba(45,230,200,.12);padding:5px 16px;border-radius:var(--r-pill);margin-bottom:18px;}
+    .jb-txt h2{color:#fff;font-size:42px;font-weight:300;line-height:1;letter-spacing:-.03em;margin-bottom:16px;text-transform:uppercase;}
+    .jb-txt h2 strong{display:block;font-size:76px;font-weight:800;line-height:.98;letter-spacing:-.05em;margin-left:-3px;}
+    .jb-txt p{color:#D5DEE4;font-size:16px;line-height:1.55;margin-bottom:22px;}
+    .jb-cta{background:#2DE6C8;color:#04211D;font-weight:700;font-size:15px;padding:13px 38px;border-radius:var(--r-md);text-decoration:none;transition:background-color .2s;}
+    .jb-cta:hover{background:#5EF0D8;}
+    .jb-cta:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+    .jb-txt .jb-note{color:#A3B2BA;font-size:13px;margin:12px 0 0;}
+    @media(max-width:768px){
+      .joule-banner{align-items:flex-start;min-height:0;padding-bottom:86%;}
+      .joule-banner picture{inset:auto 0 0 0;height:auto;aspect-ratio:1/1;}
+      .joule-banner img{object-position:center bottom;}
+      .jb-txt{padding:32px 24px 0;}
+      .jb-txt h2{font-size:34px;}.jb-txt h2 strong{font-size:62px;}
+    }
+
     #joule-pop{margin:auto;padding:0;border:1px solid rgba(45,230,200,.25);border-radius:var(--r-xl);background:#020610;color:#fff;width:min(800px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden auto;box-shadow:0 24px 80px rgba(0,0,0,.45);}
     #joule-pop::backdrop{background:rgba(8,6,18,.62);}
     #joule-pop[open]{animation:joulePop .28s cubic-bezier(.22,1,.36,1);}
@@ -652,7 +681,9 @@
       Cursos para desenvolver novas habilidades, agentes de IA para apoiar seu dia a dia e comunidades para trocar experiências com quem vive os mesmos desafios.
     </p>
 
-    <p class="hero-new anim d3">Novo no Zhub: Explore Joule, com Leandro Dante. <a href="cursos/explore-joule.html">Conheça o curso <span aria-hidden="true">→</span></a></p>
+    <div class="anim d3" style="margin-bottom:22px;">
+      <a href="cursos/explore-joule.html" class="hero-new"><span class="hero-new-tag"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>Novo no Zhub</span><span class="hero-new-txt"><strong>Explore Joule</strong>, com Leandro Dante.</span><span class="hero-new-go">Conheça o curso <span aria-hidden="true">→</span></span></a>
+    </div>
 
     <div class="anim d3" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:28px;">
       <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar agora</a>
@@ -1079,6 +1110,27 @@
     <div class="mob-carousel-dots" id="detalhes-dots"></div>
     <div class="anim" style="text-align:center;margin-top:40px;">
       <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     BANNER EXPLORE JOULE
+═══════════════════════════════════════ -->
+<section class="bg-1" style="padding:0 0 96px;">
+  <div class="wrap">
+    <div class="joule-banner anim">
+      <picture>
+        <source media="(max-width:768px)" srcset="assets/img/explore-joule-popup.webp">
+        <img src="assets/capa dos cursos/Modo escuro/Joule.webp" alt="Leandro Dante, instrutor do curso Explore Joule" loading="lazy">
+      </picture>
+      <div class="jb-txt">
+        <span class="jb-tag">✦ Nova trilha no Zhub</span>
+        <h2>Explore <strong>Joule</strong></h2>
+        <p>O copiloto de IA da SAP na prática, com Leandro Dante.</p>
+        <a href="cursos/explore-joule.html" class="jb-cta">Quero conhecer</a>
+        <p class="jb-note">Disponível no acesso anual ao Zhub</p>
+      </div>
     </div>
   </div>
 </section>
