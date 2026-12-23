@@ -205,14 +205,6 @@
     .nav-cta-wrap{display:none;}
     @media(min-width:768px){.nav-cta-wrap{display:flex;}}
 
-    /* MOBILE MENU — abriga links que não cabem no header em telas pequenas (ex: Área de membros) */
-    .mobile-menu-btn{display:flex;width:32px;height:32px;border-radius:var(--r-sm);background:var(--bg-2);border:1px solid var(--border-2);cursor:pointer;align-items:center;justify-content:center;}
-    .mobile-menu-btn .material-symbols-rounded{font-size:18px;color:var(--t2);}
-    @media(min-width:768px){.mobile-menu-btn{display:none;}}
-    .mobile-menu{display:none;position:absolute;top:calc(100% + 8px);right:16px;background:var(--card);border:1px solid var(--border-2);border-radius:var(--r-md);box-shadow:var(--sh-md);padding:6px;min-width:190px;z-index:95;}
-    .mobile-menu.open{display:block;}
-    .mobile-menu-link{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-sm);color:var(--t1);font-size:13px;font-weight:600;text-decoration:none;}
-    .mobile-menu-link:hover{background:var(--bg-2);}
 
     /* STICKY CTA */
     #sticky{display:none;position:fixed;bottom:0;left:0;right:0;z-index:80;padding:12px 20px 20px;background:var(--bg);border-top:1px solid var(--border);}
@@ -596,15 +588,8 @@
     <button id="theme-btn" aria-label="Alternar tema">
       <span class="material-symbols-rounded" id="theme-icon">dark_mode</span>
     </button>
-    <div class="nav-cta-wrap" style="gap:8px;">
-      <a href="https://zhub.lab2learn.com.br/auth/login" target="_blank" class="btn-outline" style="height:32px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><span class="material-symbols-rounded" style="font-size:15px;">lock_open</span>Área de membros</a>
-      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green">Começar agora</a>
-    </div>
-    <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
-      <span class="material-symbols-rounded">menu</span>
-    </button>
-    <div id="mobile-menu" class="mobile-menu">
-      <a href="https://zhub.lab2learn.com.br/auth/login" target="_blank" class="mobile-menu-link"><span class="material-symbols-rounded" style="font-size:16px;">lock_open</span>Área de membros</a>
+    <div class="nav-cta-wrap">
+      <a href="https://zhub.lab2learn.com.br/dashboard" class="btn-green">Minha área</a>
     </div>
   </div>
 </nav>
@@ -1515,24 +1500,6 @@ var io=new IntersectionObserver(function(entries){
   });
 },{threshold:.08,rootMargin:'0px 0px -56px 0px'});
 document.querySelectorAll('.anim,.anim-l,.anim-r,.anim-s,.anim-pop,.anim-blur').forEach(function(el){io.observe(el);});
-
-/* ─── MENU MOBILE (links que não cabem no header, ex: Área de membros) ─── */
-(function(){
-  var btn=document.getElementById('mobile-menu-btn');
-  var menu=document.getElementById('mobile-menu');
-  if(!btn||!menu) return;
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded',open?'true':'false');
-  });
-  document.addEventListener('click',function(e){
-    if(menu.classList.contains('open') && !menu.contains(e.target) && e.target!==btn){
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded','false');
-    }
-  });
-})();
 
 /* ─── DOTS DOS CARROSSÉIS MOBILE (trilhas + detalhes do acesso) ─── */
 function initMobileCarouselDots(trackId,dotsId){
