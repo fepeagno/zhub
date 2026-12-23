@@ -342,6 +342,7 @@
     .trilha-card-hdr.fam-sapblue{background:linear-gradient(120deg,var(--sapblue-dk),var(--sapblue));}
     .trilha-card-hdr.fam-orange{background:linear-gradient(120deg,var(--orange-dk),var(--orange));}
     .trilha-card-hdr.fam-yellow{background:linear-gradient(120deg,var(--yellow-dk),var(--yellow));}
+    .trilha-card-hdr.fam-teal{background:linear-gradient(120deg,#0F766E,#14B8A6);}
     .trilha-card-hdr.fam-pink{background:linear-gradient(120deg,var(--pink-dk),var(--pink));}
     .trilha-card-hdr-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
     .trilha-card-hdr-icon .material-symbols-rounded{color:#fff;font-size:20px;}
@@ -465,6 +466,29 @@
       #cookie{transform:none!important;transition:opacity .3s ease!important;}
     }
 
+    /* NOVIDADE NO HERO + POP-UP EXPLORE JOULE */
+    .hero-new{font-size:14px;color:var(--t2);margin:0 auto 18px;line-height:1.6;}
+    .hero-new a{color:#0F766E;font-weight:600;text-decoration:none;white-space:nowrap;}
+    .hero-new a:hover{text-decoration:underline;}
+    [data-theme="dark"] .hero-new a{color:#2DE6C8;}
+    #joule-pop{margin:auto;padding:0;border:1px solid rgba(45,230,200,.25);border-radius:var(--r-xl);background:#020610;color:#fff;width:min(720px,calc(100vw - 32px));overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.45);}
+    #joule-pop::backdrop{background:rgba(8,6,18,.62);}
+    #joule-pop[open]{animation:joulePop .28s cubic-bezier(.22,1,.36,1);}
+    @keyframes joulePop{from{opacity:0;transform:translateY(12px)}}
+    @media(prefers-reduced-motion:reduce){#joule-pop[open]{animation:none;}}
+    .jp-grid{display:grid;grid-template-columns:1fr 300px;}
+    .jp-txt{padding:40px 8px 36px 36px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+    .jp-tag{font-size:11px;font-weight:600;color:#2DE6C8;border:1px solid rgba(45,230,200,.4);background:rgba(45,230,200,.10);padding:4px 12px;border-radius:var(--r-pill);margin-bottom:16px;}
+    .jp-txt h2{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;color:#fff;}
+    .jp-txt p{font-size:14px;line-height:1.65;color:#C9D3DA;margin-bottom:22px;}
+    .jp-cta{background:#2DE6C8;color:#04211D;font-weight:700;font-size:14px;padding:12px 24px;border-radius:var(--r-md);text-decoration:none;}
+    .jp-cta:hover{background:#5EF0D8;}
+    .jp-no{background:none;border:0;color:#9FB0B8;font:500 13px inherit;font-family:inherit;padding:10px 0 0;cursor:pointer;}
+    .jp-img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:55% bottom;display:block;}
+    .jp-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer;z-index:2;}
+    #joule-pop :focus-visible{outline:2px solid #2DE6C8;outline-offset:2px;}
+    @media(max-width:640px){.jp-grid{grid-template-columns:1fr;}.jp-img{order:-1;height:180px;min-height:0;object-position:50% 30%;}.jp-txt{padding:22px 24px 24px;}.jp-txt h2{font-size:26px;}}
+
     /* DARK MODE TRANSITION FLASH */
     #theme-flash{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;}
     #theme-flash.flashing{animation:themeFlash .48s ease forwards;}
@@ -556,6 +580,14 @@
       },
       {
         "@type": "Question",
+        "name": "O curso Explore Joule está incluso no acesso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Ele faz parte do acesso anual ao Zhub, junto com todas as outras trilhas, os agentes de IA e as comunidades."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "E se eu não gostar da plataforma?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -613,6 +645,8 @@
     <p class="t-lg anim d2" style="color:var(--t2);max-width:540px;margin:0 auto 18px;">
       Cursos para desenvolver novas habilidades, agentes de IA para apoiar seu dia a dia e comunidades para trocar experiências com quem vive os mesmos desafios.
     </p>
+
+    <p class="hero-new anim d3">Novo no Zhub: Explore Joule, com Leandro Dante. <a href="cursos/explore-joule.html">Conheça o curso <span aria-hidden="true">→</span></a></p>
 
     <div class="anim d3" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:28px;">
       <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar agora</a>
@@ -715,7 +749,7 @@
     <div class="problem-grid">
       <div class="anim">
         <h2 class="t-h2" style="margin-bottom:14px;">O ecossistema SAP está mudando rápido.</h2>
-        <p class="t-lg" style="color:var(--t2);margin-bottom:8px;">S/4HANA, Clean Core, SAP BTP e IA já chegaram aos projetos e o aprendizado tradicional não dá conta.</p>
+        <p class="t-lg" style="color:var(--t2);margin-bottom:8px;">S/4HANA, Clean Core, SAP BTP e a Joule já chegaram aos projetos e o aprendizado tradicional não dá conta.</p>
 
         <div class="problem-row">
           <div style="width:40px;height:40px;border-radius:var(--r-md);background:rgba(220,60,60,.07);border:1px solid rgba(220,60,60,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -811,7 +845,7 @@
     <div style="text-align:center;max-width:640px;margin:0 auto 48px;" class="anim">
       <div class="chip" style="display:inline-flex;margin-bottom:16px;">Trilhas disponíveis</div>
       <h2 class="t-h2" style="margin-bottom:14px;">Do fundamento ao avançado, no seu ritmo.</h2>
-      <p class="t-lg" style="color:var(--t2);">8 trilhas organizadas em módulos e aulas para você evoluir com progressão lógica dentro do ecossistema SAP.</p>
+      <p class="t-lg" style="color:var(--t2);">9 trilhas organizadas em módulos e aulas para você evoluir com progressão lógica dentro do ecossistema SAP.</p>
     </div>
 
     <div class="trilha-scope">
@@ -823,10 +857,22 @@
       <button class="trilha-filter-btn" data-tag="abap-rap">ABAP & RAP</button>
       <button class="trilha-filter-btn" data-tag="integracao">Integração</button>
       <button class="trilha-filter-btn" data-tag="dados-ia">Dados & IA</button>
+      <button class="trilha-filter-btn" data-tag="ia-joule">IA & Joule</button>
     </div>
     <p class="t-sm" id="trilha-empty" style="display:none;text-align:center;color:var(--t3);margin-bottom:20px;">Nenhuma trilha nesse tema ainda — novas trilhas chegando em breve.</p>
 
     <div class="trilha-grid mob-carousel" id="trilha-track">
+
+      <div class="trilha-card anim d1" data-tag="ia-joule">
+        <div class="trilha-card-hdr fam-teal"><div class="trilha-card-hdr-icon"><span class="material-symbols-rounded">auto_awesome</span></div></div>
+        <div class="trilha-card-body">
+          <span class="trilha-level lv-ini">Novo · Iniciante</span>
+          <h3 class="t-h3" style="margin-bottom:8px;">Explore Joule</h3>
+          <p class="trilha-desc">Da transação para a conversa: entenda o que é a Joule em 2026 e use o Joule Work na prática, com hands-on guiados no simulador. Com Leandro Dante.</p>
+          <p class="trilha-meta">20 aulas</p>
+          <a href="cursos/explore-joule.html" class="trilha-more" style="margin-top:auto;">Saiba mais <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
 
       <div class="trilha-card anim d1" data-tag="fundamentos">
         <div class="trilha-card-hdr fam-sapblue"><div class="trilha-card-hdr-icon"><span class="material-symbols-rounded">school</span></div></div>
@@ -974,6 +1020,7 @@
           <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--purple);">Jornadas de aprendizado</p>
         </div>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+          <li style="display:flex;align-items:center;gap:10px;"><span style="color:var(--purple);font-weight:700;font-size:13px;flex-shrink:0;">✓</span><span class="t-sm" style="color:var(--t1);font-weight:500;">Explore Joule (novo)</span></li>
           <li style="display:flex;align-items:center;gap:10px;"><span style="color:var(--purple);font-weight:700;font-size:13px;flex-shrink:0;">✓</span><span class="t-sm" style="color:var(--t1);font-weight:500;">Explore Clean Core</span></li>
           <li style="display:flex;align-items:center;gap:10px;"><span style="color:var(--purple);font-weight:700;font-size:13px;flex-shrink:0;">✓</span><span class="t-sm" style="color:var(--t1);font-weight:500;">Explore SAP BTP</span></li>
           <li style="display:flex;align-items:center;gap:10px;"><span style="color:var(--purple);font-weight:700;font-size:13px;flex-shrink:0;">✓</span><span class="t-sm" style="color:var(--t1);font-weight:500;">Explore SAP RAP</span></li>
@@ -1055,12 +1102,13 @@
           </a>
         </div>
         <div class="div" style="margin-bottom:20px;"></div>
-        <p class="t-sm" style="color:var(--t2);line-height:1.75;margin-bottom:20px;">Expert reconhecido como referência em SAP BTP no Brasil. Lidera a maior comunidade de SAP BTP do país, com presença em eventos nacionais e internacionais. Foco em Clean Core, IA aplicada e Integração Inteligente em projetos de grande porte.</p>
+        <p class="t-sm" style="color:var(--t2);line-height:1.75;margin-bottom:20px;">Expert reconhecido como referência em SAP BTP no Brasil. Lidera a maior comunidade de SAP BTP do país, com presença em eventos nacionais e internacionais. Foco em Clean Core, IA aplicada e Integração Inteligente em projetos de grande porte. No Zhub, é o instrutor do Explore Joule.</p>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;">
           <span style="background:var(--pbg);border:1px solid var(--pborder);color:var(--purple);font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);">SAP BTP</span>
           <span style="background:var(--pbg);border:1px solid var(--pborder);color:var(--purple);font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);">Clean Core</span>
           <span style="background:var(--pbg);border:1px solid var(--pborder);color:var(--purple);font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);">Integração</span>
           <span style="background:var(--pbg);border:1px solid var(--pborder);color:var(--purple);font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);">IA SAP</span>
+          <span style="background:var(--pbg);border:1px solid var(--pborder);color:var(--purple);font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);">Joule</span>
         </div>
       </div>
       </div>
@@ -1327,6 +1375,10 @@
         <div class="faq-body"><p>O acesso é imediato após a confirmação do pagamento. Você recebe um e-mail com as instruções e já pode entrar, explorar as Jornadas e usar os agentes de IA no mesmo dia.</p></div>
       </details>
       <details class="faq-item" name="faq-group">
+        <summary class="faq-btn"><span>O curso Explore Joule está incluso no acesso?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#888899" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
+        <div class="faq-body"><p>Sim. Ele faz parte do acesso anual ao Zhub, junto com todas as outras trilhas, os agentes de IA e as comunidades.</p></div>
+      </details>
+      <details class="faq-item" name="faq-group">
         <summary class="faq-btn"><span>E se eu não gostar da plataforma?</span><span class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1V11M1 6H11" stroke="#888899" stroke-width="2" stroke-linecap="round"/></svg></span></summary>
         <div class="faq-body"><p>Você tem 7 dias para explorar tudo. Se não for o que esperava, basta enviar um e-mail para lab2learn@lab2dev.com e devolvemos 100% do investimento. Sem formulários. Sem perguntas.</p></div>
       </details>
@@ -1365,6 +1417,7 @@
         <div>
           <p class="footer-col-title">Trilhas</p>
           <div class="footer-col-links">
+            <a href="cursos/explore-joule.html">Explore Joule</a>
             <a href="cursos/sap-core-foundations.html">SAP CORE - Foundations</a>
             <a href="cursos/sap-platform-innovation-foundations.html">SAP Platform & Innovation</a>
             <a href="cursos/explore-sap-rap.html">Explore SAP RAP</a>
@@ -1419,6 +1472,33 @@
     <button onclick="document.getElementById('cookie').classList.remove('show');localStorage.setItem('ck','1')" class="btn-green">Aceitar</button>
   </div>
 </div>
+
+<!-- POP-UP EXPLORE JOULE — para desligar, remova este bloco e o script "POP-UP EXPLORE JOULE" -->
+<dialog id="joule-pop" aria-labelledby="jp-title">
+  <button type="button" class="jp-x" data-close aria-label="Fechar">×</button>
+  <div class="jp-grid">
+    <div class="jp-txt">
+      <span class="jp-tag">Novo no Zhub</span>
+      <h2 id="jp-title">Explore Joule</h2>
+      <p>Da transação para a conversa: entenda como a Joule muda o jeito de usar o SAP. Com Leandro Dante, incluso no acesso anual.</p>
+      <a href="cursos/explore-joule.html" class="jp-cta">Conhecer o curso</a>
+      <button type="button" class="jp-no" data-close>Agora não</button>
+    </div>
+    <img src="assets/img/explore-joule-popup.png" alt="Leandro Dante, instrutor do Explore Joule" class="jp-img" loading="lazy">
+  </div>
+</dialog>
+
+<script>
+/* ─── POP-UP EXPLORE JOULE: 8s após abrir, no máximo 1 vez a cada 7 dias ─── */
+(function(){
+  var pop=document.getElementById('joule-pop'),KEY='joulePopVisto',DIAS=7;
+  if(!pop||!pop.showModal) return;
+  try{ if(Date.now()-Number(localStorage.getItem(KEY)||0)<DIAS*864e5) return; }catch(e){}
+  function visto(){ try{localStorage.setItem(KEY,Date.now());}catch(e){} }
+  setTimeout(function(){ if(!pop.open){ pop.showModal(); visto(); } },8000);
+  pop.addEventListener('click',function(e){ if(e.target===pop||e.target.closest('[data-close]')) pop.close(); });
+})();
+</script>
 
 <script>
 /* ─── DARK MODE ─── */
