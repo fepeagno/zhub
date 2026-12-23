@@ -205,14 +205,6 @@
     .nav-cta-wrap{display:none;}
     @media(min-width:768px){.nav-cta-wrap{display:flex;}}
 
-    /* MOBILE MENU — abriga links que não cabem no header em telas pequenas (ex: Área de membros) */
-    .mobile-menu-btn{display:flex;width:32px;height:32px;border-radius:var(--r-sm);background:var(--bg-2);border:1px solid var(--border-2);cursor:pointer;align-items:center;justify-content:center;}
-    .mobile-menu-btn .material-symbols-rounded{font-size:18px;color:var(--t2);}
-    @media(min-width:768px){.mobile-menu-btn{display:none;}}
-    .mobile-menu{display:none;position:absolute;top:calc(100% + 8px);right:16px;background:var(--card);border:1px solid var(--border-2);border-radius:var(--r-md);box-shadow:var(--sh-md);padding:6px;min-width:190px;z-index:95;}
-    .mobile-menu.open{display:block;}
-    .mobile-menu-link{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-sm);color:var(--t1);font-size:13px;font-weight:600;text-decoration:none;}
-    .mobile-menu-link:hover{background:var(--bg-2);}
 
     /* STICKY CTA */
     #sticky{display:none;position:fixed;bottom:0;left:0;right:0;z-index:80;padding:12px 20px 20px;background:var(--bg);border-top:1px solid var(--border);}
@@ -596,15 +588,8 @@
     <button id="theme-btn" aria-label="Alternar tema">
       <span class="material-symbols-rounded" id="theme-icon">dark_mode</span>
     </button>
-    <div class="nav-cta-wrap" style="gap:8px;">
-      <a href="https://zhub.lab2learn.com.br/login" target="_blank" class="btn-outline" style="height:32px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px;"><span class="material-symbols-rounded" style="font-size:15px;">lock_open</span>Área de membros</a>
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green">Começar agora</a>
-    </div>
-    <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
-      <span class="material-symbols-rounded">menu</span>
-    </button>
-    <div id="mobile-menu" class="mobile-menu">
-      <a href="https://zhub.lab2learn.com.br/login" target="_blank" class="mobile-menu-link"><span class="material-symbols-rounded" style="font-size:16px;">lock_open</span>Área de membros</a>
+    <div class="nav-cta-wrap">
+      <a href="https://zhub.lab2learn.com.br/dashboard" class="btn-green">Minha área</a>
     </div>
   </div>
 </nav>
@@ -630,7 +615,7 @@
     </p>
 
     <div class="anim d3" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:28px;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Começar agora</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar agora</a>
       <a href="#detalhes" class="btn-outline">Ver a plataforma</a>
     </div>
 
@@ -753,7 +738,7 @@
 
         <p class="t-lg" style="color:var(--t1);font-weight:600;margin-top:28px;margin-bottom:0;">É pra isso que existe o Zhub: jornadas de aprendizado, agentes de IA especializados e comunidade, tudo em um só lugar.</p>
 
-        <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline" style="margin-top:20px;">Conhecer o Zhub</a>
+        <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline" style="margin-top:20px;">Conhecer o Zhub</a>
       </div>
       <div class="anim-s d2 card" style="position:relative;aspect-ratio:1/1;overflow:hidden;">
         <img src="assets/seção 2.png" alt="Profissional estudando SAP pelo notebook" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;">
@@ -813,7 +798,7 @@
       <div class="ba-cell ba-a" style="border-bottom:none;">Autonomia crescente em S/4HANA, BTP e Clean Core</div>
     </div>
     <div class="anim" style="text-align:center;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Quero evoluir com o Zhub</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Quero evoluir com o Zhub</a>
     </div>
   </div>
 </section>
@@ -936,7 +921,7 @@
     </div><!-- /trilha-scope -->
 
     <div class="anim" style="text-align:center;margin-top:40px;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Quero acesso a todas as trilhas</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Quero acesso a todas as trilhas</a>
     </div>
   </div>
 </section>
@@ -1040,7 +1025,7 @@
     </div><!-- /grid -->
     <div class="mob-carousel-dots" id="detalhes-dots"></div>
     <div class="anim" style="text-align:center;margin-top:40px;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Começar agora</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar agora</a>
     </div>
   </div>
 </section>
@@ -1188,7 +1173,7 @@
       </button>
     </div>
     <div class="anim" style="text-align:center;margin-top:32px;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Aprender com eles no Zhub</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Aprender com eles no Zhub</a>
     </div>
   </div>
 </section>
@@ -1235,7 +1220,7 @@
       </div>
     </div>
     <div class="anim" style="text-align:center;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Entrar para a comunidade</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Entrar para a comunidade</a>
     </div>
   </div>
 </section>
@@ -1265,7 +1250,7 @@
           <li><span class="ck">✦</span>Quer uma fonte confiável para dúvidas de projeto</li>
           <li><span class="ck">✦</span>Quer crescer como referência técnica no ecossistema SAP</li>
         </ul>
-        <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline" style="width:100%;justify-content:center;">Começar agora</a>
+        <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline" style="width:100%;justify-content:center;">Começar agora</a>
       </div>
     </div>
   </div>
@@ -1287,7 +1272,7 @@
         <p style="font-size:clamp(30px,5vw,46px);font-weight:800;color:var(--purple);line-height:1;margin-bottom:8px;">R$1.997,00</p>
         <p style="font-size:14px;color:var(--t3);margin-bottom:6px;">à vista, pagamento único</p>
         <p class="t-sm" style="color:var(--t3);margin-bottom:32px;">Menos de R$5,47/dia para evoluir no ecossistema SAP</p>
-        <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline" style="width:100%;justify-content:center;margin-bottom:16px;">Começar agora</a>
+        <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline" style="width:100%;justify-content:center;margin-bottom:16px;">Começar agora</a>
         <p class="t-sm" style="color:var(--t3);">Acesso imediato · Garantia de 7 dias · Cancele quando quiser</p>
       </div>
     </div>
@@ -1306,7 +1291,7 @@
       <div style="padding:16px 24px;background:var(--bg-2);border-radius:var(--r-md);border:1px solid var(--border);margin-bottom:28px;">
         <p class="t-body" style="color:var(--t2);font-style:italic;">O risco é 100% nosso. Você não arrisca nada.</p>
       </div>
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Começar com garantia de 7 dias</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar com garantia de 7 dias</a>
     </div>
   </div>
 </section>
@@ -1347,7 +1332,7 @@
       </details>
     </div>
     <div class="anim" style="text-align:center;margin-top:48px;">
-      <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg cta-inline">Começar no Zhub agora</a>
+      <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg cta-inline">Começar no Zhub agora</a>
       <p class="t-sm" style="color:var(--t3);margin-top:12px;">R$1.997,00 à vista · Acesso imediato · 7 dias de garantia</p>
     </div>
   </div>
@@ -1401,7 +1386,7 @@
           <p class="footer-col-title">Plataforma</p>
           <div class="footer-col-links">
             <a href="https://zhub.lab2learn.com.br/agents" target="_blank">Acessar o Zhub</a>
-            <a href="https://zhub.lab2learn.com.br/checkout" style="color:var(--green);font-weight:600;">Começar agora</a>
+            <a href="https://zhub.lab2learn.com.br/auth/sign-up" style="color:var(--green);font-weight:600;">Começar agora</a>
           </div>
         </div>
       </div>
@@ -1419,7 +1404,7 @@
 
 <!-- STICKY MOBILE -->
 <div id="sticky">
-  <a href="https://zhub.lab2learn.com.br/checkout" class="btn-green btn-green-lg" style="width:100%;justify-content:center;">Começar agora · R$1.997,00</a>
+  <a href="https://zhub.lab2learn.com.br/auth/sign-up" class="btn-green btn-green-lg" style="width:100%;justify-content:center;">Começar agora · R$1.997,00</a>
 </div>
 
 <!-- BACK TO TOP -->
@@ -1515,24 +1500,6 @@ var io=new IntersectionObserver(function(entries){
   });
 },{threshold:.08,rootMargin:'0px 0px -56px 0px'});
 document.querySelectorAll('.anim,.anim-l,.anim-r,.anim-s,.anim-pop,.anim-blur').forEach(function(el){io.observe(el);});
-
-/* ─── MENU MOBILE (links que não cabem no header, ex: Área de membros) ─── */
-(function(){
-  var btn=document.getElementById('mobile-menu-btn');
-  var menu=document.getElementById('mobile-menu');
-  if(!btn||!menu) return;
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();
-    var open=menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded',open?'true':'false');
-  });
-  document.addEventListener('click',function(e){
-    if(menu.classList.contains('open') && !menu.contains(e.target) && e.target!==btn){
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded','false');
-    }
-  });
-})();
 
 /* ─── DOTS DOS CARROSSÉIS MOBILE (trilhas + detalhes do acesso) ─── */
 function initMobileCarouselDots(trackId,dotsId){
